@@ -214,22 +214,57 @@
   .slicer { left: 904px !important; top: 8px !important; width: 250px !important; height: 46px !important; }
   .cdV { left: 1166px !important; top: 8px !important; width: 294px !important; height: 46px !important; }
   .treeLine { left: 330px !important; top: 140px !important; width: 310px !important; height: 260px !important; }
-  .treeBars { left: 20px !important; top: 412px !important; width: 470px !important; height: 294px !important; }
+  .treeBars { left: 330px !important; top: 412px !important; width: 392px !important; height: 294px !important; }
+  .menorah { left: 20px !important; top: 412px !important; width: 298px !important; height: 294px !important; }
   .xmasBar { left: 652px !important; top: 140px !important; width: 480px !important; height: 260px !important; }
   .snowman { left: 20px !important; top: 140px !important; width: 298px !important; height: 260px !important; }
   .errorV { left: 1144px !important; top: 140px !important; width: 316px !important; height: 260px !important; }
-  .ornV { left: 502px !important; top: 412px !important; width: 500px !important; height: 294px !important; }
-  .msg { left: 1014px !important; top: 412px !important; width: 446px !important; height: 294px !important; }
+  .ornV { left: 734px !important; top: 412px !important; width: 398px !important; height: 294px !important; }
+  .msg { left: 1144px !important; top: 412px !important; width: 316px !important; height: 294px !important; }
   .dlg { width: 290px !important; margin: 34px auto 0 !important; padding: 14px 16px !important; }
   .dlg h4 { font-size: 15px !important; } .dlg p { font-size: 13px !important; }
   .dlg code { display: block !important; font-size: 11px !important; margin-left: 0 !important; }
   .dlg .btns { flex-direction: row !important; justify-content: flex-end; } .dlg .btns span { font-size: 12.5px !important; }
-  .msg .h { font-size: 32px !important; } .msg p { font-size: 15px !important; line-height: 1.55 !important; padding: 0 18px !important; }
+  .msg .h { font-size: 30px !important; } .msg p { font-size: 15px !important; line-height: 1.5 !important; padding: 0 6px !important; }
+
+  /* key insight: snowman-style background, blue accents */
+  .msg { background: #e6f2f6 !important; }
+  .msg .h em, .msg .sig { color: #1f4e79 !important; }
+  .msg .names { font-size: 13px !important; color: #1f4e79 !important; margin-top: 4px !important; font-weight: 600; letter-spacing: .2px; }
+
+
+  /* ===== gingerbread runaway + santa flyby ===== */
+  #gbBar.gone { opacity: 0; }
+  .gbGhost { stroke: #b5713a; stroke-dasharray: 4 4; fill: none; opacity: 0; transition: opacity .3s; }
+  .gbGhost.on { opacity: .6; }
+  .gbRun { position: absolute; width: 46px; height: 62px; z-index: 30; pointer-events: none; }
+  .gbRun .hop { width: 100%; height: 100%; animation: hop .28s ease-in-out infinite alternate; }
+  @keyframes hop { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-12px) rotate(6deg); } }
+  .gbRun .legL { transform-box: fill-box; transform-origin: 50% 0; animation: legA .28s infinite alternate; }
+  .gbRun .legR { transform-box: fill-box; transform-origin: 50% 0; animation: legA .28s infinite alternate-reverse; }
+  @keyframes legA { from { transform: rotate(28deg); } to { transform: rotate(-28deg); } }
+  .bub { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -6px); white-space: nowrap; background: #fff; border: 1.5px solid #3b2f2a; border-radius: 12px; padding: 3px 9px; font: 700 12.5px 'Open Sans', sans-serif; color: #3b2f2a; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .bub:after { content: ''; position: absolute; left: 50%; top: 100%; margin-left: -5px; border: 5px solid transparent; border-top-color: #3b2f2a; }
+  .gbPeek { position: absolute; width: 46px; height: 62px; bottom: -64px; z-index: 6; cursor: pointer; transition: bottom .45s cubic-bezier(.3,1.4,.5,1); }
+  .gbPeek.up { bottom: -22px; }
+  .gbPeek .bub { opacity: 0; transition: opacity .3s; } .gbPeek.talk .bub { opacity: 1; }
+  .sleigh { position: absolute; width: 250px; height: 84px; z-index: 40; cursor: pointer; }
+  .sleigh .fly { width: 100%; height: 100%; animation: bob 1.2s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-10px) rotate(-2deg); } }
+  .sleigh .leg { transform-box: fill-box; transform-origin: 50% 0; animation: legA .35s infinite alternate; }
+  .sleigh .leg2 { transform-box: fill-box; transform-origin: 50% 0; animation: legA .35s infinite alternate-reverse; }
+  .sleigh .bub { opacity: 0; transition: opacity .2s; left: auto; right: 100%; bottom: auto; top: 22px; transform: translateX(-4px); font-size: 14px; }
+  .sleigh .bub:after { left: 100%; top: 50%; margin: -5px 0 0 0; border-top-color: transparent; border-left-color: #3b2f2a; }
+  .sleigh.hit .bub { opacity: 1; }
+  .drop { position: absolute; width: 30px; height: 32px; z-index: 35; pointer-events: none; filter: drop-shadow(0 0 5px rgba(255, 214, 102, .9)); }
+  .spk { position: absolute; width: 14px; height: 14px; z-index: 36; pointer-events: none; filter: drop-shadow(0 0 3px rgba(255, 200, 40, .95)); }
 
   /* tighter inner padding */
   .v { padding: 8px 10px !important; }
   .errorV { padding: 0 !important; }
-  #xmasSvg, #snowPie, .ornV svg.chart, #treeBars, .treeLine svg.chart { height: calc(100% - 26px) !important; margin: 2px 0 0 !important; }
+  #xmasSvg, #snowPie, .ornV svg.chart, #treeBars, .treeLine svg.chart, #menSvg { height: calc(100% - 26px) !important; width: 100% !important; margin: 2px 0 0 !important; display:block; }
+  .flick { transform-box: fill-box; transform-origin: 50% 100%; animation: flk 1.1s ease-in-out infinite; }
+  @keyframes flk { 0%,100% { transform: scale(1,1) rotate(0); } 30% { transform: scale(.9,1.08) rotate(-4deg); } 60% { transform: scale(1.05,.94) rotate(3deg); } }
   .kpi { padding: 6px 10px !important; }
 
   /* error box fills its tile */
@@ -336,6 +371,13 @@
         <div class="hdr">⤢ ···</div>
       </div>
 
+      <!-- menorah -->
+      <div class="v menorah">
+        <div class="vt">8 nights of light</div>
+        <svg class="chart" viewBox="0 0 300 252" id="menSvg" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="hdr">⤢ ···</div>
+      </div>
+
       <!-- tree bars -->
       <div class="v treeBars">
         <div class="vt">It's been a wonderful year</div>
@@ -392,6 +434,7 @@
         <div class="h">Key <em>insight</em></div>
         <p>Data shows 100% of Kyrene's magic comes from people like you. Thank you for being part of our story this year. Rest, recharge and enjoy the season!</p>
         <p class="sig">— Your APM team</p>
+        <p class="names">Susie, Rebecca, Marcie, Christine &amp; Preeti</p>
       </div>
 
     </div>
@@ -458,6 +501,39 @@
   ];
   document.getElementById('kpis').innerHTML = kpis.map(([ic, n, l, c], i) =>
     `<div class="v kpi" style="left:${20 + i * 207.14}px;top:78px">${icons[ic]}<div><div class="num" style="color:${c}">${n.startsWith('▲') ? `<svg viewBox="0 0 10 10" style="width:.45em;height:.45em;vertical-align:.08em;margin-right:4px"><path d="M5 1 L9.5 9 L0.5 9 Z" fill="currentColor"/></svg>${n.slice(1)}` : n}</div><div class="lab">${l}</div></div><div class="hdr">⤢ ···</div></div>`).join('');
+
+  // ---- menorah ----
+  (function () {
+    const svg = document.getElementById('menSvg'), gold = '#d4a72c', bar = 150;
+    const hts = [26, 34, 42, 50, 0, 58, 66, 74, 82];
+    let h = `<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd166" stop-opacity=".55"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient></defs>`;
+    // faint gridlines like a Power BI bar chart
+    [bar - 25, bar - 50, bar - 75, bar - 100].forEach(y => h += `<line x1="8" y1="${y}" x2="292" y2="${y}" stroke="#e4e1dc" stroke-width="1" stroke-dasharray="3 3"/>`);
+    h += `<line x1="8" y1="${bar}" x2="292" y2="${bar}" stroke="#c9c4bc" stroke-width="1"/>`;
+    // base + stem
+    h += `<path d="M112,242 L188,242 L176,228 L124,228 Z" fill="${gold}"/><rect x="145" y="${bar}" width="10" height="80" fill="${gold}"/>`;
+    // arms (curved, like a menorah)
+    for (let k = 1; k <= 4; k++) {
+      const dx = k * 32;
+      h += `<path d="M${150 - dx},${bar} Q${150 - dx},${bar + 22 + k * 12} 150,${bar + 22 + k * 12} Q${150 + dx},${bar + 22 + k * 12} ${150 + dx},${bar}" fill="none" stroke="${gold}" stroke-width="5"/>`;
+    }
+    h += `<rect x="142" y="${bar - 18}" width="16" height="18" fill="${gold}"/>`;
+    const order = [1, 2, 3, 4, 5, 6, 7, 8]; // nights lit right-to-left
+    for (let k = -4; k <= 4; k++) {
+      const x = 150 + k * 32, sham = k === 0;
+      const base = sham ? bar - 18 : bar, ht = sham ? 92 : hts[k + 4], top = base - ht;
+      const col = sham ? '#f2c94c' : (Math.abs(k) % 2 ? '#4a90d9' : '#2b5f9e');
+      const night = sham ? 0 : (k > 0 ? 5 - k : 4 - k); // 1..8 from right
+      h += `<rect x="${x - 11}" y="${base - 4}" width="22" height="6" rx="2" fill="${gold}"/>`;
+      h += `<rect class="grow" style="transition-delay:${.1 + (k + 4) * .08}s" x="${x - 8}" y="${top}" width="16" height="${ht - 4}" rx="1.5" fill="${col}"/>`;
+      const d = (1.1 + (sham ? 0 : night) * .22).toFixed(2);
+      h += `<g class="fade" style="transition-delay:${d}s"><circle cx="${x}" cy="${top - 9}" r="15" fill="url(#glow)"/>`;
+      h += `<path class="flick" style="animation-delay:${(night * .13).toFixed(2)}s" d="M${x},${top - 22} Q${x + 8},${top - 10} ${x + 4},${top - 3} Q${x},${top} ${x - 4},${top - 3} Q${x - 8},${top - 10} ${x},${top - 22} Z" fill="#ffb627"/>`;
+      h += `<path d="M${x},${top - 14} Q${x + 3.5},${top - 7} ${x},${top - 4} Q${x - 3.5},${top - 7} ${x},${top - 14} Z" fill="#fff3c4"/></g>`;
+      h += `<line x1="${x}" y1="${top}" x2="${x}" y2="${top - 3}" stroke="#3b2f2a" stroke-width="1.2"/>`;
+    }
+    svg.innerHTML = h;
+  })();
 
   // ---- tree bars ----
   (function () {
@@ -576,7 +652,7 @@
           + `<rect x="${cx - 16}" y="${top + 21}" width="32" height="8" rx="4" fill="#fff" stroke="#e1d8cf"/>`
           + `<circle cx="${cx + 19}" cy="${top + 4}" r="5" fill="#fff" stroke="#e1d8cf"/>`;
       }
-      h += `<g class="grow" style="transition-delay:${i * .08}s">${g}</g>`;
+      h += `<g class="grow" style="transition-delay:${i * .08}s"><g${kind === 'ginger' ? ' id="gbBar"' : ''}>${g}</g></g>`;
       const labelY = kind === 'gift' ? top - 20 : kind === 'santa' ? top - 10 : kind === 'orn' ? top - 22 : kind === 'cocoa' ? top - 24 : kind === 'candle' ? top - 28 : kind === 'snow' ? top - 16 : top - 10;
       h += `<text class="fade" style="transition-delay:1.1s" x="${cx}" y="${labelY}" text-anchor="middle" font-size="18" font-weight="700" fill="#3b2f2a">${v}</text>`;
       const parts = name === 'Candy canes' ? ['Candy', 'canes'] : [name];
@@ -673,6 +749,109 @@
   }
   tick(); setInterval(tick, 1000);
 
+
+  // ===== santa flyby: click him for a present shower =====
+  (function () {
+    const deer = (x, lead) => `<g transform="translate(${x},0)">
+      <rect class="leg" x="4" y="44" width="3.5" height="16" rx="1.5" fill="#6b4423"/><rect class="leg2" x="10" y="44" width="3.5" height="16" rx="1.5" fill="#6b4423"/>
+      <rect class="leg2" x="24" y="44" width="3.5" height="16" rx="1.5" fill="#6b4423"/><rect class="leg" x="30" y="44" width="3.5" height="16" rx="1.5" fill="#6b4423"/>
+      <ellipse cx="19" cy="40" rx="18" ry="9" fill="#8b5a2b"/><path d="M33,36 L40,22 L45,25 L38,40 Z" fill="#8b5a2b"/>
+      <ellipse cx="45" cy="21" rx="8" ry="6" fill="#8b5a2b"/><circle cx="46" cy="19" r="1.4" fill="#2a1a10"/>
+      <circle cx="53" cy="22" r="${lead ? 3.6 : 2.4}" fill="${lead ? '#ff3b30' : '#3b2418'}"/>
+      <path d="M41,16 l-4,-10 m2,5 l-5,-1 M45,15 l1,-11 m-0.5,5 l4,-3" stroke="#5a3a1c" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M2,38 q-4,-4 -2,-8" stroke="#8b5a2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+      ${lead ? '<circle cx="53" cy="22" r="6" fill="#ff3b30" opacity=".25"/>' : ''}</g>`;
+    const sleighSVG = `<svg viewBox="0 0 250 84" width="100%" height="100%" overflow="visible">
+      <path d="M88,46 C120,40 140,40 160,40 M88,50 C130,46 170,44 200,40" stroke="#7a4a1c" stroke-width="1.5" fill="none"/>
+      ${deer(140, false)}${deer(192, true)}
+      <ellipse cx="26" cy="30" rx="18" ry="16" fill="#8b5a2b"/><path d="M18,16 q8,-8 16,0" stroke="#5a3a1c" stroke-width="3" fill="none"/>
+      <rect x="20" y="12" width="12" height="10" rx="2" fill="#2f7d4f"/><rect x="25" y="12" width="2.5" height="10" fill="#f2c94c"/>
+      <rect x="31" y="16" width="10" height="9" rx="2" fill="#4a90d9"/>
+      <circle cx="62" cy="30" r="13" fill="#d42f28"/>
+      <path d="M74,26 l12,-12" stroke="#d42f28" stroke-width="6" stroke-linecap="round"/><circle cx="87" cy="13" r="4" fill="#1b1b1b"/>
+      <circle cx="64" cy="12" r="8" fill="#f5c9a6"/><path d="M56,13 q8,16 16,0 Z" fill="#fff"/>
+      <circle cx="67" cy="10" r="1.3" fill="#3b2f2a"/>
+      <path d="M55,7 Q60,-6 74,-1 Q68,2 72,7 Z" fill="#d42f28"/><rect x="54" y="5" width="20" height="5" rx="2.5" fill="#fff"/><circle cx="75" cy="-1" r="3.2" fill="#fff"/>
+      <path d="M6,32 L96,32 Q104,32 100,44 L94,58 Q90,64 80,64 L24,64 Q10,64 8,50 Z" fill="#c8362f"/>
+      <path d="M12,40 L96,40" stroke="#f2c94c" stroke-width="2.5"/>
+      <path d="M0,72 L92,72 Q108,72 110,60" stroke="#e0b13b" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M28,64 L26,72 M76,64 L78,72" stroke="#e0b13b" stroke-width="3"/></svg>`;
+    const colors = [['#c8362f', '#f2c94c'], ['#2f7d4f', '#fff'], ['#4a90d9', '#fff'], ['#e0b13b', '#c8362f'], ['#8f72d4', '#fff']];
+    const giftSVG = ([c, r]) => `<svg viewBox="0 0 30 32" width="100%" height="100%"><path d="M15,8 c-5,-8 -12,-4 -7,0 Z M15,8 c5,-8 12,-4 7,0 Z" fill="${r}" stroke="${c}"/><rect x="2" y="8" width="26" height="22" rx="2" fill="${c}"/><rect x="12.5" y="8" width="5" height="22" fill="${r}"/><rect x="2" y="15" width="26" height="5" fill="${r}"/></svg>`;
+    const spkCols = ['#f5b700', '#ffcc1a', '#f5b700', '#ff6b9a', '#3aa0ff', '#e5332a', '#2fb36b'];
+    // effects layer above everything, in screen pixels, so gifts start right at Santa
+    const fx = document.createElement('div');
+    fx.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden';
+    document.body.appendChild(fx);
+    const K = () => canvas.getBoundingClientRect().width / 1480;
+    function sparkle(x, y, opts = {}) {
+      const k = K(), d = document.createElement('div'); d.className = 'spk';
+      const c = spkCols[Math.floor(Math.random() * spkCols.length)], sz = (opts.size || 10 + Math.random() * 12) * k;
+      d.style.width = d.style.height = sz + 'px';
+      d.style.left = (x - sz / 2) + 'px'; d.style.top = (y - sz / 2) + 'px';
+      d.innerHTML = `<svg viewBox="0 0 20 20" width="100%" height="100%"><path d="M10 0 Q11.2 8.8 20 10 Q11.2 11.2 10 20 Q8.8 11.2 0 10 Q8.8 8.8 10 0Z" fill="${c}"/><circle cx="10" cy="10" r="2.2" fill="#fff"/></svg>`;
+      fx.appendChild(d);
+      const dx = (opts.dx ?? (Math.random() - .5) * 24) * k, dy = (opts.dy ?? (10 + Math.random() * 20)) * k;
+      d.animate([{ transform: 'translate(0,0) scale(0) rotate(0)', opacity: 1 }, { transform: `translate(${dx * .4}px,${dy * .4}px) scale(1.2) rotate(60deg)`, opacity: 1, offset: .3 }, { transform: `translate(${dx}px,${dy}px) scale(0) rotate(160deg)`, opacity: 0 }],
+        { duration: opts.dur || 700 + Math.random() * 400, easing: 'ease-out', fill: 'forwards' }).onfinish = () => d.remove();
+    }
+    function burst(x, y) {
+      for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2, r = 60 + Math.random() * 60; sparkle(x, y, { dx: Math.cos(a) * r, dy: Math.sin(a) * r, size: 10 + Math.random() * 10, dur: 800 + Math.random() * 300 }); }
+    }
+    function shower(cx, cy) {   // screen coordinates
+      const k = K(), bottom = innerHeight + 40;
+      burst(cx, cy);
+      for (let i = 0; i < 22; i++) {
+        const d = document.createElement('div'); d.className = 'drop';
+        d.style.width = 30 * k + 'px'; d.style.height = 32 * k + 'px';
+        d.innerHTML = giftSVG(colors[i % colors.length]);
+        const x0 = cx + (Math.random() - .5) * 120 * k, x1 = x0 + (Math.random() - .5) * 260 * k, y0 = cy + (Math.random() - .5) * 20 * k, rot = (Math.random() - .5) * 720;
+        d.style.left = x0 + 'px'; d.style.top = y0 + 'px';
+        fx.appendChild(d);
+        d.animate([{ transform: 'translate(0,0) rotate(0) scale(.3)', opacity: 1 }, { transform: `translate(${(x1 - x0) * .1}px, ${30 * k}px) rotate(${rot * .1}deg) scale(1)`, opacity: 1, offset: .1 }, { transform: `translate(${x1 - x0}px, ${bottom - y0}px) rotate(${rot}deg) scale(1)`, opacity: 1 }],
+          { duration: 2000 + Math.random() * 1200, delay: i * 45, easing: 'cubic-bezier(.4,0,.9,.6)', fill: 'backwards' }).onfinish = () => { clearInterval(trail); d.remove(); };
+        const trail = setInterval(() => {
+          const r = d.getBoundingClientRect();
+          if (!r.width) return;
+          sparkle(r.left + r.width * (.2 + Math.random() * .6), r.top + r.height * .3);
+        }, 80);
+      }
+    }
+    function fly() {
+      // lives outside the report so nothing cuts him off
+      const s = document.createElement('div'); s.className = 'sleigh';
+      s.style.cssText = 'position:fixed;cursor:default;z-index:1000;transform-origin:0 0;pointer-events:none';
+      s.innerHTML = `<div class="fly">${sleighSVG}</div><div class="bub">Ho ho ho! Happy Holidays! 🎁</div>`;
+      document.body.appendChild(s);
+      const c = canvas.getBoundingClientRect(), k = c.width / 1480;
+      s.style.transform = `scale(${k})`;
+      const bub = s.querySelector('.bub'); bub.style.fontSize = (14 / k) + 'px'; bub.style.padding = `${3 / k}px ${10 / k}px`; bub.style.borderRadius = (12 / k) + 'px';
+      const sr = document.querySelector('.search').getBoundingClientRect();
+      const W = 250 * k, H = 84 * k;
+      const start = { x: -W - 20, y: c.top + 160 * k };
+      const land = { x: c.left + 600 * k, y: c.top - 70 * k };          // runners rest on the top edge of the report
+      const exit = { x: sr.left + sr.width / 2 - W * .75, y: sr.top + sr.height / 2 - H * .55 };
+      const D = 9500;
+      const a = s.animate([
+        { left: start.x + 'px', top: start.y + 'px', opacity: 1, offset: 0 },
+        { left: land.x + 'px', top: land.y + 'px', opacity: 1, offset: .3, easing: 'ease-out' },
+        { left: land.x + 'px', top: land.y + 'px', opacity: 1, offset: .66, easing: 'ease-in' },
+        { left: (exit.x - 30) + 'px', top: (exit.y + 8) + 'px', opacity: 1, offset: .92 },
+        { left: exit.x + 'px', top: exit.y + 'px', opacity: 0, transform: `scale(${k * .4})`, offset: 1 }
+      ], { duration: D, fill: 'forwards' });
+      a.onfinish = () => s.remove();
+      const toss = () => {
+        const r = s.getBoundingClientRect();
+        shower(r.left + r.width * .12, r.top + r.height * .35);
+      };
+      setTimeout(() => s.classList.add('hit'), D * .3);
+      setTimeout(toss, D * .36);
+      setTimeout(toss, D * .5);
+      setTimeout(() => s.classList.remove('hit'), D * .64);
+    }
+    window.santaStart = () => { setTimeout(fly, 4000); };
+  })();
+
   // ---- play ----
   function play() {
     canvas.classList.remove('played');
@@ -705,7 +884,7 @@
   function openGift() {
     if (opened) return; opened = true;
     gift.classList.add('open');
-    setTimeout(() => { intro.classList.add('gone'); play(); }, 1000);
+    setTimeout(() => { intro.classList.add('gone'); play(); santaStart(); }, 1000);
     setTimeout(() => { snowing = false; intro.remove(); }, 1900);
   }
   gift.addEventListener('click', openGift);
