@@ -859,7 +859,7 @@
         shower(r.left + r.width * .12, r.top + r.height * .35);
       };
       setTimeout(() => s.classList.add('hit'), D * .3);
-      setTimeout(toss, D * .36);
+      setTimeout(() => { toss(); window.santaGifts && window.santaGifts(); }, D * .36);
       setTimeout(toss, D * .5);
       setTimeout(() => s.classList.remove('hit'), D * .64);
     }
@@ -886,7 +886,8 @@
         };
       };
       const cycle = () => { flip(true); setTimeout(() => flip(false), 5000); };
-      setTimeout(() => { cycle(); setInterval(cycle, 11000); }, 11000);
+      // first flip happens when Santa drops the gifts (see santaGifts), then the normal cycle continues
+      window.santaGifts = () => { flip(true); setTimeout(() => { flip(false); setTimeout(() => { cycle(); setInterval(cycle, 11000); }, 6000); }, 6000); };
     };
   })();
 
